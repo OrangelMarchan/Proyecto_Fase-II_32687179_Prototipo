@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Cafetín Central - UCV</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div id="modulo-login" class="auth-container">
+        <div class="login-card">
+            <h1>☕ Cafetín Central</h1>
+            <input type="text" id="user" placeholder="Usuario (admin, caja, cliente)">
+            <button onclick="autenticar()">Ingresar</button>
+        </div>
+    </div>
+
+    <div id="sistema-principal" class="hidden">
+        <header>
+            <nav id="menu-navegacion"></nav>
+            <button onclick="location.reload()" class="btn-salir">Cerrar Sesion</button>
+        </header>
+
+        <div class="container">
+            <section id="modulo-catalogo" class="tab-content hidden">
+                <div id="seccion-lealtad" class="loyalty-card">
+                    <h3>💎 Mis Puntos de Lealtad: <span id="puntos-usuario">150</span></h3>
+                    <p>Puntos acumulados</p>
+                </div>
+
+                <div class="layout">
+                    <div class="menu-side">
+                        <h2>Catalogo de Productos</h2>
+                        <div id="productos-grid" class="grid"></div>
+                    </div>
+                    <aside class="cart-box">
+                        <h3>🛒 Carrito</h3>
+                        <div id="carrito-lista"></div>
+                        <p><strong>Total: BSF <span id="total-precio">0.00</span></strong></p>
+                        <button onclick="enviarACaja()" class="btn-confirmar">Enviar Pedido a Caja</button>
+                    </aside>
+                </div>
+
+                <div class="personal-history">
+                    <h3>📜 Historial de Compras</h3>
+                    <table class="history-table">
+                        <thead><tr><th>Fecha</th><th>Detalle</th><th>Total</th></tr></thead>
+                        <tbody id="historial-personal-lista"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="modulo-caja" class="tab-content hidden">
+                <h2>🏪 Punto de Venta (Taquilla)</h2>
+                <div id="pedidos-pendientes" class="grid-pedidos"></div>
+            </section>
+
+            <section id="modulo-admin" class="tab-content hidden">
+                <h2>⚙️ Gestion Administrativa</h2>
+                <div class="admin-grid">
+                    <div class="admin-card">
+                        <h3>Agregar al Menú</h3>
+                        <input type="text" id="new-name" placeholder="Nombre del producto">
+                        <input type="number" id="new-price" placeholder="Precio (BSF)">
+                        <input type="number" id="new-stock" placeholder="Stock inicial">
+                        <input type="text" id="new-img" placeholder="Nombre de imagen (ej: cafe.jpg)">
+                        <small>Se guardará en la carpeta /imagenes/</small>
+                        <button onclick="agregarProductoNuevo()" style="margin-top:10px;">Guardar Producto</button>
+                    </div>
+                    <div class="admin-card">
+                        <h3>Inventario y Stock</h3>
+                        <table id="tabla-gestion">
+                            <thead><tr><th>Producto</th><th>Precio</th><th>Stock</th><th>Acción</th></tr></thead>
+                            <tbody id="lista-gestion"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div id="modal-cobro" class="modal" style="display:none;">
+        <div class="modal-content">
+            <h2 id="titulo-recibo">💳 Procesar Pago</h2>
+            <div id="info-pago"></div>
+            <div id="controles-pago">
+                <label>Método:</label>
+                <select id="metodo-pago">
+                    <option value="Punto de Venta">Punto de Venta</option>
+                    <option value="Efectivo (BSF)">Efectivo (BSF)</option>
+                    <option value="Divisas ($)">Divisas ($)</option>
+                </select>
+                <button onclick="finalizarTransaccion()" class="btn-confirmar" style="margin-top:15px;">Emitir Recibo</button>
+            </div>
+            <div id="mensaje-exito" class="hidden">
+                <h3 style="color: green;">Recibo Emitido</h3>
+                <p>¡Gracias por su compra!</p>
+                <button onclick="cerrarModal()" class="btn-salir">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
